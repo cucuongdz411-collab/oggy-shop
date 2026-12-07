@@ -12,146 +12,303 @@ header{background:white;padding:18px 7%;display:flex;justify-content:space-betwe
 .logo{font-size:24px;font-weight:900;color:#2378ed}
 button{background:#2378ed;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}
 button:hover{background:#145fc5}
-.hero{text-align:center;padding:55px 15px;background:linear-gradient(120deg,#dcecff,#f8fbff)}
-.hero h1{font-size:38px;color:#1769d2}
-main{max-width:900px;margin:30px auto;padding:15px}
-.card{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 20px #dce7f5;margin-bottom:22px}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #d5e1f0;border-radius:9px;font-size:16px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.actions button{flex:1}
-#message{margin-top:14px;color:#1769d2;overflow-wrap:anywhere}
-#account{display:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{text-align:center;padding:45px 15px;background:linear-gradient(120deg,#dcecff,#f8fbff)}
+.hero h1{font-size:36px;color:#1769d2}
+main{max-width:950px;margin:30px auto;padding:15px}
+.card{background:white;padding:24px;border-radius:18px;box-shadow:0 5px 20px #dce7f5;margin-bottom:22px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #d5e1f0;border-radius:9px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.product{border:1px solid #dce7f5;border-radius:14px;padding:18px}
+.price{font-size:23px;color:#1769d2;font-weight:bold}
+.muted{color:#71839c;font-size:14px}
+.payment{background:#f2f7ff;padding:15px;border-radius:12px;margin-top:12px;line-height:1.8}
+#auth,#account{display:none}
+#message{margin-top:12px;overflow-wrap:anywhere}
+.order{border-bottom:1px solid #e3ebf5;padding:12px 0}
 footer{text-align:center;padding:25px;color:#71839c}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">💙 OGGY SHOP</div>
-<button id="topButton" onclick="showLogin()">Đăng nhập</button>
+ <div class="logo">💙 OGGY SHOP</div>
+ <button id="topButton" onclick="showLogin()">Đăng nhập</button>
 </header>
 
 <section class="hero">
-<h1>OGGY ROBLOX SHOP</h1>
-<p>Cửa hàng dịch vụ và sản phẩm số dành cho cộng đồng Roblox.</p>
+ <h1>OGGY ROBLOX SHOP</h1>
+ <p>Cửa hàng thẻ quà tặng Roblox</p>
 </section>
 
 <main>
-<section class="card" id="auth">
-<h2 id="formTitle">Đăng nhập tài khoản</h2>
-<p id="formDesc">Chào mừng bạn quay lại OGGY SHOP!</p>
-<form id="authForm">
-<input id="email" type="email" placeholder="Địa chỉ email" required>
-<input id="password" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" minlength="6" required>
-<button id="submitButton" type="submit" style="width:100%">Đăng nhập</button>
-</form>
-<div class="actions">
-<button type="button" onclick="switchMode()">Tạo tài khoản mới</button>
-</div>
-<div id="message"></div>
-</section>
+ <section class="card" id="auth">
+  <h2 id="formTitle">Đăng nhập tài khoản</h2>
+  <p id="formDesc">Chào mừng bạn đến OGGY SHOP!</p>
+  <form id="authForm">
+   <input id="email" type="email" placeholder="Email" required>
+   <input id="password" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" minlength="6" required>
+   <button id="submitButton" type="submit" style="width:100%">Đăng nhập</button>
+  </form>
+  <p><button type="button" onclick="switchMode()">Đăng ký / Đăng nhập</button></p>
+  <div id="message"></div>
+ </section>
 
-<section class="card" id="account">
-<h2>💙 Tài khoản của bạn</h2>
-<p id="userEmail"></p>
-<p>Bạn đã đăng nhập thành công vào OGGY SHOP.</p>
-<button onclick="logout()">Đăng xuất</button>
-</section>
+ <section class="card" id="account">
+  <h2>💙 Tài khoản của bạn</h2>
+  <p id="userEmail"></p>
+  <button onclick="logout()">Đăng xuất</button>
+ </section>
+
+ <section class="card">
+  <h2>🛍️ Sản phẩm Roblox</h2>
+  <p class="muted">Giá và mệnh giá bên dưới chỉ là mẫu. Hãy sửa theo hàng hóa thực tế trước khi mở bán.</p>
+  <div class="grid" id="products"></div>
+ </section>
+
+ <section class="card" id="checkout">
+  <h2>💳 Đặt hàng và thanh toán</h2>
+  <label>Chọn sản phẩm</label>
+  <select id="productSelect"></select>
+
+  <label>Phương thức thanh toán</label>
+  <select id="paymentSelect">
+   <option value="bank">Chuyển khoản ngân hàng</option>
+   <option value="momo">Ví MoMo</option>
+  </select>
+
+  <div class="payment" id="paymentInfo"></div>
+  <button id="orderButton" onclick="placeOrder()" style="width:100%;margin-top:15px">
+   Tạo đơn hàng
+  </button>
+  <p class="muted">Đơn hàng sẽ ở trạng thái chờ xác nhận. Không tự động giao thẻ khi chưa xác minh tiền đã vào tài khoản.</p>
+  <div id="orderMessage"></div>
+ </section>
+
+ <section class="card" id="history">
+  <h2>📦 Lịch sử đơn hàng</h2>
+  <div id="orderList">Đăng nhập để xem đơn hàng.</div>
+ </section>
 </main>
 
 <footer>© 2026 OGGY SHOP · Cảm ơn bạn đã ghé thăm 💙</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+import {
+ getFirestore,collection,addDoc,query,where,onSnapshot,serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// GIỮ THÔNG TIN FIREBASE CỦA PROJECT CỦA BẠN
 const firebaseConfig = {
- apiKey: "AIzaSyBjFmhPR1DMS5uYc9U0YZO6E4Uoq6u0ABs",
- authDomain: "oggy-shop-36c35.firebaseapp.com",
- projectId: "oggy-shop-36c35",
- storageBucket: "oggy-shop-36c35.firebasestorage.app",
- messagingSenderId: "410441554131",
- appId: "1:410441554131:web:51775fff24149e6bae9c26",
- measurementId: "G-6DZ93JY4QE"
+ apiKey:"AIzaSyBjFmhPR1DMS5uYc9U0YZO6E4Uoq6u0ABs",
+ authDomain:"oggy-shop-36c35.firebaseapp.com",
+ projectId:"oggy-shop-36c35",
+ storageBucket:"oggy-shop-36c35.firebasestorage.app",
+ messagingSenderId:"410441554131",
+ appId:"1:410441554131:web:51775fff24149e6bae9c26",
+ measurementId:"G-6DZ93JY4QE"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let registerMode = false;
-
-const form = document.getElementById("authForm");
-const message = document.getElementById("message");
-
-window.showLogin = () => {
- document.getElementById("auth").style.display = "block";
- document.getElementById("account").style.display = "none";
+// THAY THÔNG TIN THANH TOÁN CỦA BẠN Ở ĐÂY
+const PAYMENT={
+ bankName:"THAY_TEN_NGAN_HANG",
+ bankAccount:"THAY_SO_TAI_KHOAN",
+ bankHolder:"THAY_TEN_CHU_TAI_KHOAN",
+ momoPhone:"THAY_SO_DIEN_THOAI_MOMO",
+ momoName:"THAY_TEN_CHU_TAI_KHOAN_MOMO"
 };
 
-window.switchMode = () => {
- registerMode = !registerMode;
- document.getElementById("formTitle").textContent =
-  registerMode ? "Tạo tài khoản OGGY SHOP" : "Đăng nhập tài khoản";
- document.getElementById("formDesc").textContent =
-  registerMode ? "Đăng ký bằng email của bạn." : "Chào mừng bạn quay lại!";
- document.getElementById("submitButton").textContent =
-  registerMode ? "Đăng ký ngay" : "Đăng nhập";
- message.textContent = "";
+// SẢN PHẨM VÀ GIÁ MẪU - CẦN SỬA TRƯỚC KHI BÁN
+const PRODUCTS=[
+ {id:"roblox50",name:"Thẻ Roblox mẫu 50.000đ",price:50000},
+ {id:"roblox100",name:"Thẻ Roblox mẫu 100.000đ",price:100000},
+ {id:"roblox200",name:"Thẻ Roblox mẫu 200.000đ",price:200000}
+];
+
+let currentUser=null;
+let stopOrders=null;
+let registerMode=false;
+
+const money=n=>new Intl.NumberFormat("vi-VN").format(n)+"đ";
+const $=id=>document.getElementById(id);
+
+function renderProducts(){
+ $("products").innerHTML="";
+ $("productSelect").innerHTML="";
+
+ PRODUCTS.forEach(p=>{
+  $("products").innerHTML+=`
+   <div class="product">
+    <h3>${p.name}</h3>
+    <div class="price">${money(p.price)}</div>
+    <button onclick="selectProduct('${p.id}')">Chọn mua</button>
+   </div>`;
+
+  const option=document.createElement("option");
+  option.value=p.id;
+  option.textContent=p.name+" - "+money(p.price);
+  $("productSelect").appendChild(option);
+ });
+}
+
+window.selectProduct=id=>{
+ $("productSelect").value=id;
+ $("checkout").scrollIntoView({behavior:"smooth"});
 };
 
-form.addEventListener("submit", async (event) => {
- event.preventDefault();
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const button = document.getElementById("submitButton");
+function updatePayment(){
+ const method=$("paymentSelect").value;
+ if(method==="bank"){
+  $("paymentInfo").innerHTML=`
+   <b>🏦 CHUYỂN KHOẢN NGÂN HÀNG</b><br>
+   Ngân hàng: ${PAYMENT.bankName}<br>
+   Số tài khoản: ${PAYMENT.bankAccount}<br>
+   Chủ tài khoản: ${PAYMENT.bankHolder}<br>
+   Nội dung: OGGY + EMAIL CỦA BẠN`;
+ }else{
+  $("paymentInfo").innerHTML=`
+   <b>💗 THANH TOÁN MOMO</b><br>
+   Số điện thoại MoMo: ${PAYMENT.momoPhone}<br>
+   Chủ tài khoản: ${PAYMENT.momoName}<br>
+   Nội dung: OGGY + EMAIL CỦA BẠN`;
+ }
+}
 
- button.disabled = true;
- button.textContent = "Đang xử lý...";
- message.textContent = "";
+$("paymentSelect").addEventListener("change",updatePayment);
 
- try {
-  if (registerMode) {
-   await createUserWithEmailAndPassword(auth, email, password);
-   message.textContent = "Đăng ký thành công!";
-  } else {
-   await signInWithEmailAndPassword(auth, email, password);
-   message.textContent = "Đăng nhập thành công!";
+$("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ $("submitButton").disabled=true;
+ $("message").textContent="Đang xử lý...";
+
+ try{
+  if(registerMode){
+   await createUserWithEmailAndPassword(auth,email,password);
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
   }
- } catch (error) {
-  const errors = {
-   "auth/email-already-in-use": "Email này đã được đăng ký.",
-   "auth/invalid-email": "Email không hợp lệ.",
-   "auth/weak-password": "Mật khẩu quá yếu, hãy dùng ít nhất 6 ký tự.",
-   "auth/invalid-credential": "Email hoặc mật khẩu không đúng.",
-   "auth/network-request-failed": "Lỗi mạng, hãy thử lại."
-  };
-  message.textContent = errors[error.code] || "Có lỗi xảy ra: " + error.message;
- } finally {
-  button.disabled = false;
-  button.textContent = registerMode ? "Đăng ký ngay" : "Đăng nhập";
+ }catch(error){
+  $("message").textContent="Lỗi: "+error.message;
+ }finally{
+  $("submitButton").disabled=false;
+  $("submitButton").textContent=registerMode?"Đăng ký":"Đăng nhập";
  }
 });
 
-window.logout = async () => {
- await signOut(auth);
- message.textContent = "Bạn đã đăng xuất.";
+window.switchMode=()=>{
+ registerMode=!registerMode;
+ $("formTitle").textContent=registerMode?"Tạo tài khoản OGGY SHOP":"Đăng nhập tài khoản";
+ $("formDesc").textContent=registerMode?"Đăng ký bằng email của bạn.":"Chào mừng bạn quay lại!";
+ $("submitButton").textContent=registerMode?"Đăng ký":"Đăng nhập";
+ $("message").textContent="";
 };
 
-onAuthStateChanged(auth, (user) => {
- if (user) {
-  document.getElementById("auth").style.display = "none";
-  document.getElementById("account").style.display = "block";
-  document.getElementById("userEmail").textContent = "Email: " + user.email;
-  document.getElementById("topButton").textContent = "Tài khoản";
- } else {
-  document.getElementById("auth").style.display = "block";
-  document.getElementById("account").style.display = "none";
-  document.getElementById("topButton").textContent = "Đăng nhập";
+window.showLogin=()=>{
+ $("auth").style.display="block";
+ $("auth").scrollIntoView({behavior:"smooth"});
+};
+
+window.logout=async()=>await signOut(auth);
+
+window.placeOrder=async()=>{
+ if(!currentUser){
+  alert("Bạn cần đăng nhập trước khi đặt hàng!");
+  window.showLogin();
+  return;
+ }
+
+ const product=PRODUCTS.find(p=>p.id===$("productSelect").value);
+ const method=$("paymentSelect").value;
+ if(!product)return;
+
+ $("orderButton").disabled=true;
+ $("orderMessage").textContent="Đang tạo đơn hàng...";
+
+ try{
+  const order=await addDoc(collection(db,"orders"),{
+   uid:currentUser.uid,
+   email:currentUser.email,
+   productId:product.id,
+   productName:product.name,
+   amount:product.price,
+   paymentMethod:method,
+   status:"Chờ xác nhận",
+   createdAt:serverTimestamp()
+  });
+
+  $("orderMessage").innerHTML=
+   "Đã tạo đơn hàng: <b>"+order.id+"</b><br>"+
+   "Hãy thanh toán theo thông tin phía trên và ghi đúng nội dung chuyển khoản. Shop sẽ kiểm tra giao dịch trước khi xác nhận.";
+
+ }catch(error){
+  $("orderMessage").textContent="Không tạo được đơn hàng: "+error.message;
+ }finally{
+  $("orderButton").disabled=false;
+ }
+};
+
+function listenOrders(user){
+ if(stopOrders)stopOrders();
+
+ const q=query(collection(db,"orders"),where("uid","==",user.uid));
+
+ stopOrders=onSnapshot(q,snapshot=>{
+  const orders=[];
+  snapshot.forEach(doc=>orders.push({id:doc.id,...doc.data()}));
+  orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+  $("orderList").innerHTML=orders.length?"":"Chưa có đơn hàng nào.";
+
+  orders.forEach(o=>{
+   $("orderList").innerHTML+=`
+    <div class="order">
+     <b>${o.productName}</b><br>
+     Giá: ${money(o.amount)}<br>
+     Thanh toán: ${o.paymentMethod==="bank"?"Ngân hàng":"MoMo"}<br>
+     Trạng thái: <b>${o.status}</b><br>
+     <span class="muted">Mã đơn: ${o.id}</span>
+    </div>`;
+  });
+ },error=>{
+  $("orderList").textContent="Không tải được đơn hàng: "+error.message;
+ });
+}
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+
+ $("auth").style.display=user?"none":"block";
+ $("account").style.display=user?"block":"none";
+ $("topButton").textContent=user?"Tài khoản":"Đăng nhập";
+ $("userEmail").textContent=user?"Email: "+user.email:"";
+
+ if(user){
+  listenOrders(user);
+ }else{
+  if(stopOrders)stopOrders();
+  stopOrders=null;
+  $("orderList").textContent="Đăng nhập để xem đơn hàng.";
  }
 });
+
+renderProducts();
+updatePayment();
 </script>
 </body>
 </html>
