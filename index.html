@@ -2,313 +2,370 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OGGY ROBLOX SHOP</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f7ff;color:#183153}
-header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #dce7f5}
-.logo{font-size:24px;font-weight:900;color:#2378ed}
-button{background:#2378ed;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}
-button:hover{background:#145fc5}
-button:disabled{opacity:.5;cursor:not-allowed}
-.hero{text-align:center;padding:45px 15px;background:linear-gradient(120deg,#dcecff,#f8fbff)}
-.hero h1{font-size:36px;color:#1769d2}
-main{max-width:950px;margin:30px auto;padding:15px}
-.card{background:white;padding:24px;border-radius:18px;box-shadow:0 5px 20px #dce7f5;margin-bottom:22px}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #d5e1f0;border-radius:9px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.product{border:1px solid #dce7f5;border-radius:14px;padding:18px}
-.price{font-size:23px;color:#1769d2;font-weight:bold}
-.muted{color:#71839c;font-size:14px}
-.payment{background:#f2f7ff;padding:15px;border-radius:12px;margin-top:12px;line-height:1.8}
-#auth,#account{display:none}
-#message{margin-top:12px;overflow-wrap:anywhere}
-.order{border-bottom:1px solid #e3ebf5;padding:12px 0}
-footer{text-align:center;padding:25px;color:#71839c}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OGGY SHOP - Roblox Gift Cards</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background: #050914;
+      background-image:
+        radial-gradient(ellipse at 15% 10%, #0055aa55, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #003c9955, transparent 40%);
+      background-size: 200% 200%;
+      animation: bgMove 12s ease infinite;
+    }
+    @keyframes bgMove {
+      0%,100% { background-position: 0 0; }
+      50% { background-position: 100% 100%; }
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      padding: 18px 7%;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+      background: #050914eF;
+      border-bottom: 1px solid #008cff55;
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      font-size: 25px; font-weight: 900;
+      color: #16baff;
+      text-shadow: 0 0 18px #008cff;
+    }
+    nav a {
+      color: white; text-decoration: none;
+      margin: 0 8px; font-size: 14px;
+    }
+    nav a:hover { color: #16baff; }
+    .hero {
+      text-align: center; padding: 85px 20px 65px;
+    }
+    .hero h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      margin: 0 0 15px;
+      color: #fff;
+      text-shadow: 0 0 12px #008cff, 0 0 35px #0077ff;
+    }
+    .hero p { color: #b8d9ff; line-height: 1.7; }
+    .glow {
+      display: inline-block;
+      padding: 13px 25px;
+      color: white; text-decoration: none;
+      background: linear-gradient(90deg,#006dff,#00c8ff);
+      border-radius: 30px; font-weight: bold;
+      box-shadow: 0 0 20px #008cff88;
+      transition: .3s;
+    }
+    .glow:hover { transform: scale(1.07); box-shadow: 0 0 30px #00bfff; }
+    .section { max-width: 1100px; margin: auto; padding: 35px 20px; }
+    .section h2 {
+      text-align: center; color: #38bfff;
+      text-shadow: 0 0 15px #007bff;
+    }
+    .products {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 20px; margin-top: 28px;
+    }
+    .card {
+      padding: 25px; text-align: center;
+      background: linear-gradient(145deg,#101e35,#080d19);
+      border: 1px solid #087cff88;
+      border-radius: 18px;
+      box-shadow: 0 0 15px #006cff22;
+      transition: .3s;
+    }
+    .card:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 0 28px #008cff99;
+      border-color: #24c5ff;
+    }
+    .card .symbol { font-size: 42px; }
+    .card h3 { color: #70d5ff; }
+    .price { font-size: 23px; font-weight: bold; color: #fff; }
+    button {
+      cursor: pointer; border: 0; border-radius: 9px;
+      padding: 12px 18px; color: white; font-weight: bold;
+      background: linear-gradient(90deg,#006dff,#00bfff);
+      transition: .25s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 0 18px #008cff; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .panel {
+      max-width: 550px; margin: 25px auto; padding: 25px;
+      background: #0b1425; border: 1px solid #087cff88;
+      border-radius: 16px; box-shadow: 0 0 20px #006cff22;
+    }
+    input {
+      width: 100%; margin: 8px 0; padding: 13px;
+      border: 1px solid #2366a8; border-radius: 8px;
+      background: #050b16; color: white; outline: none;
+    }
+    input:focus { border-color: #00bfff; box-shadow: 0 0 10px #008cff66; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .muted { color: #a9bfd8; font-size: 13px; line-height: 1.6; }
+    .order {
+      padding: 14px; margin: 12px 0;
+      background: #101e35; border: 1px solid #1766a5;
+      border-radius: 10px; overflow-wrap: anywhere;
+    }
+    .payment {
+      text-align: center; padding: 20px;
+      background: #101e35; border-radius: 14px;
+      border: 1px solid #087cff88;
+    }
+    #message { min-height: 22px; color: #70d5ff; }
+    footer {
+      margin-top: 45px; padding: 28px;
+      text-align: center; color: #91a9c4;
+      border-top: 1px solid #087cff55;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
-
 <header>
- <div class="logo">💙 OGGY SHOP</div>
- <button id="topButton" onclick="showLogin()">Đăng nhập</button>
+  <div class="logo">⚡ OGGY SHOP</div>
+  <nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#products">Sản phẩm</a>
+    <a href="#account">Tài khoản</a>
+    <a href="#orders">Đơn hàng</a>
+  </nav>
 </header>
 
-<section class="hero">
- <h1>OGGY ROBLOX SHOP</h1>
- <p>Cửa hàng thẻ quà tặng Roblox</p>
+<section class="hero" id="home">
+  <h1>OGGY SHOP</h1>
+  <p>ROBUX GIFT CARD STORE<br>Thanh toán MoMo • Nhanh chóng • Tiện lợi</p>
+  <a class="glow" href="#products">KHÁM PHÁ SẢN PHẨM</a>
 </section>
 
-<main>
- <section class="card" id="auth">
-  <h2 id="formTitle">Đăng nhập tài khoản</h2>
-  <p id="formDesc">Chào mừng bạn đến OGGY SHOP!</p>
-  <form id="authForm">
-   <input id="email" type="email" placeholder="Email" required>
-   <input id="password" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" minlength="6" required>
-   <button id="submitButton" type="submit" style="width:100%">Đăng nhập</button>
-  </form>
-  <p><button type="button" onclick="switchMode()">Đăng ký / Đăng nhập</button></p>
-  <div id="message"></div>
- </section>
+<section class="section" id="products">
+  <h2>⚡ SẢN PHẨM</h2>
+  <p class="muted" style="text-align:center">
+    Giá bên dưới là giá mẫu. Hãy chỉnh lại trước khi nhận đơn thật.
+  </p>
+  <div class="products">
+    <div class="card">
+      <div class="symbol">🎁</div>
+      <h3>Roblox Gift Card 50K</h3>
+      <p class="price">50.000đ</p>
+      <button onclick="chooseProduct('gift-50','Roblox Gift Card 50K',50000)">MUA NGAY</button>
+    </div>
+    <div class="card">
+      <div class="symbol">💎</div>
+      <h3>Roblox Gift Card 100K</h3>
+      <p class="price">100.000đ</p>
+      <button onclick="chooseProduct('gift-100','Roblox Gift Card 100K',100000)">MUA NGAY</button>
+    </div>
+    <div class="card">
+      <div class="symbol">🚀</div>
+      <h3>Roblox Gift Card 200K</h3>
+      <p class="price">200.000đ</p>
+      <button onclick="chooseProduct('gift-200','Roblox Gift Card 200K',200000)">MUA NGAY</button>
+    </div>
+  </div>
+</section>
 
- <section class="card" id="account">
-  <h2>💙 Tài khoản của bạn</h2>
-  <p id="userEmail"></p>
-  <button onclick="logout()">Đăng xuất</button>
- </section>
+<section class="section" id="account">
+  <h2>👤 TÀI KHOẢN</h2>
+  <div class="panel">
+    <p id="userStatus" class="muted">Bạn chưa đăng nhập.</p>
+    <input id="email" type="email" placeholder="Địa chỉ email">
+    <input id="password" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)">
+    <div class="actions">
+      <button id="registerBtn">ĐĂNG KÝ</button>
+      <button id="loginBtn">ĐĂNG NHẬP</button>
+      <button id="logoutBtn" hidden>ĐĂNG XUẤT</button>
+    </div>
+    <p id="message"></p>
+  </div>
+</section>
 
- <section class="card">
-  <h2>🛍️ Sản phẩm Roblox</h2>
-  <p class="muted">Giá và mệnh giá bên dưới chỉ là mẫu. Hãy sửa theo hàng hóa thực tế trước khi mở bán.</p>
-  <div class="grid" id="products"></div>
- </section>
+<section class="section" id="checkout">
+  <h2>💳 THANH TOÁN MOMO</h2>
+  <div class="panel">
+    <p id="selectedProduct">Chưa chọn sản phẩm.</p>
+    <div class="payment">
+      <h3>Ví MoMo</h3>
+      <p style="font-size:25px;color:#70d5ff;font-weight:bold">0941815944</p>
+      <button onclick="copyMomo()">SAO CHÉP SỐ MOMO</button>
+      <p class="muted">Chuyển khoản đúng số tiền và ghi nội dung theo mã đơn sau khi tạo đơn.</p>
+    </div>
+    <p class="muted">Bạn cần đăng nhập trước khi tạo đơn hàng.</p>
+    <button id="createOrderBtn" disabled>TẠO ĐƠN HÀNG</button>
+    <p id="orderMessage" class="muted"></p>
+  </div>
+</section>
 
- <section class="card" id="checkout">
-  <h2>💳 Đặt hàng và thanh toán</h2>
-  <label>Chọn sản phẩm</label>
-  <select id="productSelect"></select>
+<section class="section" id="orders">
+  <h2>📦 ĐƠN HÀNG CỦA BẠN</h2>
+  <div class="panel">
+    <div id="orderList" class="muted">Đăng nhập để xem đơn hàng.</div>
+  </div>
+</section>
 
-  <label>Phương thức thanh toán</label>
-  <select id="paymentSelect">
-   <option value="bank">Chuyển khoản ngân hàng</option>
-   <option value="momo">Ví MoMo</option>
-  </select>
-
-  <div class="payment" id="paymentInfo"></div>
-  <button id="orderButton" onclick="placeOrder()" style="width:100%;margin-top:15px">
-   Tạo đơn hàng
-  </button>
-  <p class="muted">Đơn hàng sẽ ở trạng thái chờ xác nhận. Không tự động giao thẻ khi chưa xác minh tiền đã vào tài khoản.</p>
-  <div id="orderMessage"></div>
- </section>
-
- <section class="card" id="history">
-  <h2>📦 Lịch sử đơn hàng</h2>
-  <div id="orderList">Đăng nhập để xem đơn hàng.</div>
- </section>
-</main>
-
-<footer>© 2026 OGGY SHOP · Cảm ơn bạn đã ghé thăm 💙</footer>
+<footer>
+  <b>OGGY SHOP</b><br>
+  Roblox Gift Card Store • Thanh toán MoMo<br>
+  <span class="muted">Chỉ giao thẻ sau khi đã kiểm tra thanh toán.</span>
+</footer>
 
 <script type="module">
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth, createUserWithEmailAndPassword,
+    signInWithEmailAndPassword, signOut, onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, query, where,
+    onSnapshot, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  // THAY CÁC GIÁ TRỊ BÊN DƯỚI BẰNG FIREBASE CONFIG THẬT CỦA BẠN
+  const firebaseConfig = {
+    apiKey: "DAN_API_KEY_CUA_BAN",
+    authDomain: "oggy-shop-36c35.firebaseapp.com",
+    projectId: "oggy-shop-36c35",
+    storageBucket: "oggy-shop-36c35.firebasestorage.app",
+    messagingSenderId: "DAN_MESSAGING_SENDER_ID",
+    appId: "DAN_APP_ID"
+  };
 
-import {
- getFirestore,collection,addDoc,query,where,onSnapshot,serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-// GIỮ THÔNG TIN FIREBASE CỦA PROJECT CỦA BẠN
-const firebaseConfig = {
- apiKey:"AIzaSyBjFmhPR1DMS5uYc9U0YZO6E4Uoq6u0ABs",
- authDomain:"oggy-shop-36c35.firebaseapp.com",
- projectId:"oggy-shop-36c35",
- storageBucket:"oggy-shop-36c35.firebasestorage.app",
- messagingSenderId:"410441554131",
- appId:"1:410441554131:web:51775fff24149e6bae9c26",
- measurementId:"G-6DZ93JY4QE"
-};
+  let selected = null;
+  let currentUser = null;
+  let stopOrders = null;
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+  const $ = id => document.getElementById(id);
+  const money = value => Number(value).toLocaleString("vi-VN") + "đ";
 
-// THAY THÔNG TIN THANH TOÁN CỦA BẠN Ở ĐÂY
-const PAYMENT={
- bankName:"THAY_TEN_NGAN_HANG",
- bankAccount:"THAY_SO_TAI_KHOAN",
- bankHolder:"THAY_TEN_CHU_TAI_KHOAN",
- momoPhone:"THAY_SO_DIEN_THOAI_MOMO",
- momoName:"THAY_TEN_CHU_TAI_KHOAN_MOMO"
-};
+  window.chooseProduct = (id, name, amount) => {
+    selected = { id, name, amount };
+    $("selectedProduct").textContent = name + " — " + money(amount);
+    $("orderMessage").textContent = "Đã chọn sản phẩm. Hãy đăng nhập để tạo đơn.";
+    $("checkout").scrollIntoView({ behavior: "smooth" });
+    $("createOrderBtn").disabled = !currentUser;
+  };
 
-// SẢN PHẨM VÀ GIÁ MẪU - CẦN SỬA TRƯỚC KHI BÁN
-const PRODUCTS=[
- {id:"roblox50",name:"Thẻ Roblox mẫu 50.000đ",price:50000},
- {id:"roblox100",name:"Thẻ Roblox mẫu 100.000đ",price:100000},
- {id:"roblox200",name:"Thẻ Roblox mẫu 200.000đ",price:200000}
-];
+  window.copyMomo = async () => {
+    try {
+      await navigator.clipboard.writeText("0941815944");
+      $("orderMessage").textContent = "Đã sao chép số MoMo.";
+    } catch {
+      $("orderMessage").textContent = "Số MoMo nhận tiền: 0941815944";
+    }
+  };
 
-let currentUser=null;
-let stopOrders=null;
-let registerMode=false;
+  $("registerBtn").onclick = async () => {
+    try {
+      await createUserWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+      $("message").textContent = "Đăng ký thành công!";
+    } catch (e) {
+      $("message").textContent = "Lỗi: " + e.message;
+    }
+  };
 
-const money=n=>new Intl.NumberFormat("vi-VN").format(n)+"đ";
-const $=id=>document.getElementById(id);
+  $("loginBtn").onclick = async () => {
+    try {
+      await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+      $("message").textContent = "Đăng nhập thành công!";
+    } catch (e) {
+      $("message").textContent = "Lỗi: " + e.message;
+    }
+  };
 
-function renderProducts(){
- $("products").innerHTML="";
- $("productSelect").innerHTML="";
+  $("logoutBtn").onclick = async () => {
+    await signOut(auth);
+    $("message").textContent = "Đã đăng xuất.";
+  };
 
- PRODUCTS.forEach(p=>{
-  $("products").innerHTML+=`
-   <div class="product">
-    <h3>${p.name}</h3>
-    <div class="price">${money(p.price)}</div>
-    <button onclick="selectProduct('${p.id}')">Chọn mua</button>
-   </div>`;
+  $("createOrderBtn").onclick = async () => {
+    if (!currentUser || !selected) {
+      $("orderMessage").textContent = "Hãy đăng nhập và chọn sản phẩm trước.";
+      return;
+    }
+    $("createOrderBtn").disabled = true;
+    try {
+      const doc = await addDoc(collection(db, "orders"), {
+        uid: currentUser.uid,
+        email: currentUser.email,
+        productId: selected.id,
+        productName: selected.name,
+        amount: selected.amount,
+        paymentMethod: "momo",
+        status: "Chờ xác nhận",
+        createdAt: serverTimestamp()
+      });
+      $("orderMessage").textContent =
+        "Tạo đơn thành công! Mã đơn: " + doc.id +
+        ". Hãy chuyển đúng " + money(selected.amount) +
+        " đến MoMo 0941815944 và chờ shop xác nhận.";
+    } catch (e) {
+      $("orderMessage").textContent = "Không tạo được đơn: " + e.message;
+    } finally {
+      $("createOrderBtn").disabled = !currentUser;
+    }
+  };
 
-  const option=document.createElement("option");
-  option.value=p.id;
-  option.textContent=p.name+" - "+money(p.price);
-  $("productSelect").appendChild(option);
- });
-}
+  onAuthStateChanged(auth, user => {
+    currentUser = user;
+    $("userStatus").textContent = user
+      ? "Đang đăng nhập: " + user.email
+      : "Bạn chưa đăng nhập.";
+    $("logoutBtn").hidden = !user;
+    $("registerBtn").disabled = !!user;
+    $("loginBtn").disabled = !!user;
+    $("createOrderBtn").disabled = !user || !selected;
 
-window.selectProduct=id=>{
- $("productSelect").value=id;
- $("checkout").scrollIntoView({behavior:"smooth"});
-};
+    if (stopOrders) {
+      stopOrders();
+      stopOrders = null;
+    }
+    if (!user) {
+      $("orderList").textContent = "Đăng nhập để xem đơn hàng.";
+      return;
+    }
 
-function updatePayment(){
- const method=$("paymentSelect").value;
- if(method==="bank"){
-  $("paymentInfo").innerHTML=`
-   <b>🏦 CHUYỂN KHOẢN NGÂN HÀNG</b><br>
-   Ngân hàng: ${PAYMENT.bankName}<br>
-   Số tài khoản: ${PAYMENT.bankAccount}<br>
-   Chủ tài khoản: ${PAYMENT.bankHolder}<br>
-   Nội dung: OGGY + EMAIL CỦA BẠN`;
- }else{
-  $("paymentInfo").innerHTML=`
-   <b>💗 THANH TOÁN MOMO</b><br>
-   Số điện thoại MoMo: ${PAYMENT.momoPhone}<br>
-   Chủ tài khoản: ${PAYMENT.momoName}<br>
-   Nội dung: OGGY + EMAIL CỦA BẠN`;
- }
-}
-
-$("paymentSelect").addEventListener("change",updatePayment);
-
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- const password=$("password").value;
- $("submitButton").disabled=true;
- $("message").textContent="Đang xử lý...";
-
- try{
-  if(registerMode){
-   await createUserWithEmailAndPassword(auth,email,password);
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-  }
- }catch(error){
-  $("message").textContent="Lỗi: "+error.message;
- }finally{
-  $("submitButton").disabled=false;
-  $("submitButton").textContent=registerMode?"Đăng ký":"Đăng nhập";
- }
-});
-
-window.switchMode=()=>{
- registerMode=!registerMode;
- $("formTitle").textContent=registerMode?"Tạo tài khoản OGGY SHOP":"Đăng nhập tài khoản";
- $("formDesc").textContent=registerMode?"Đăng ký bằng email của bạn.":"Chào mừng bạn quay lại!";
- $("submitButton").textContent=registerMode?"Đăng ký":"Đăng nhập";
- $("message").textContent="";
-};
-
-window.showLogin=()=>{
- $("auth").style.display="block";
- $("auth").scrollIntoView({behavior:"smooth"});
-};
-
-window.logout=async()=>await signOut(auth);
-
-window.placeOrder=async()=>{
- if(!currentUser){
-  alert("Bạn cần đăng nhập trước khi đặt hàng!");
-  window.showLogin();
-  return;
- }
-
- const product=PRODUCTS.find(p=>p.id===$("productSelect").value);
- const method=$("paymentSelect").value;
- if(!product)return;
-
- $("orderButton").disabled=true;
- $("orderMessage").textContent="Đang tạo đơn hàng...";
-
- try{
-  const order=await addDoc(collection(db,"orders"),{
-   uid:currentUser.uid,
-   email:currentUser.email,
-   productId:product.id,
-   productName:product.name,
-   amount:product.price,
-   paymentMethod:method,
-   status:"Chờ xác nhận",
-   createdAt:serverTimestamp()
+    const q = query(collection(db, "orders"), where("uid", "==", user.uid));
+    stopOrders = onSnapshot(q, snapshot => {
+      $("orderList").innerHTML = "";
+      if (snapshot.empty) {
+        $("orderList").textContent = "Bạn chưa có đơn hàng.";
+        return;
+      }
+      snapshot.forEach(item => {
+        const order = item.data();
+        const box = document.createElement("div");
+        box.className = "order";
+        const name = document.createElement("b");
+        name.textContent = order.productName || "Sản phẩm";
+        const details = document.createElement("p");
+        details.textContent = "Mã đơn: " + item.id;
+        const amount = document.createElement("p");
+        amount.textContent = "Số tiền: " + money(order.amount);
+        const status = document.createElement("p");
+        status.textContent = "Trạng thái: " + (order.status || "Đang xử lý");
+        box.append(name, details, amount, status);
+        $("orderList").appendChild(box);
+      });
+    }, error => {
+      $("orderList").textContent = "Lỗi tải đơn hàng: " + error.message;
+    });
   });
-
-  $("orderMessage").innerHTML=
-   "Đã tạo đơn hàng: <b>"+order.id+"</b><br>"+
-   "Hãy thanh toán theo thông tin phía trên và ghi đúng nội dung chuyển khoản. Shop sẽ kiểm tra giao dịch trước khi xác nhận.";
-
- }catch(error){
-  $("orderMessage").textContent="Không tạo được đơn hàng: "+error.message;
- }finally{
-  $("orderButton").disabled=false;
- }
-};
-
-function listenOrders(user){
- if(stopOrders)stopOrders();
-
- const q=query(collection(db,"orders"),where("uid","==",user.uid));
-
- stopOrders=onSnapshot(q,snapshot=>{
-  const orders=[];
-  snapshot.forEach(doc=>orders.push({id:doc.id,...doc.data()}));
-  orders.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-
-  $("orderList").innerHTML=orders.length?"":"Chưa có đơn hàng nào.";
-
-  orders.forEach(o=>{
-   $("orderList").innerHTML+=`
-    <div class="order">
-     <b>${o.productName}</b><br>
-     Giá: ${money(o.amount)}<br>
-     Thanh toán: ${o.paymentMethod==="bank"?"Ngân hàng":"MoMo"}<br>
-     Trạng thái: <b>${o.status}</b><br>
-     <span class="muted">Mã đơn: ${o.id}</span>
-    </div>`;
-  });
- },error=>{
-  $("orderList").textContent="Không tải được đơn hàng: "+error.message;
- });
-}
-
-onAuthStateChanged(auth,user=>{
- currentUser=user;
-
- $("auth").style.display=user?"none":"block";
- $("account").style.display=user?"block":"none";
- $("topButton").textContent=user?"Tài khoản":"Đăng nhập";
- $("userEmail").textContent=user?"Email: "+user.email:"";
-
- if(user){
-  listenOrders(user);
- }else{
-  if(stopOrders)stopOrders();
-  stopOrders=null;
-  $("orderList").textContent="Đăng nhập để xem đơn hàng.";
- }
-});
-
-renderProducts();
-updatePayment();
 </script>
 </body>
 </html>
